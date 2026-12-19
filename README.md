@@ -31,6 +31,29 @@ model_dir/
   textures/*.png
 ```
 
+## Extract your own models
+
+Use your own authorized game data (never redistribute extracted assets). The
+generic extractor lives in `tools/`:
+
+```bash
+pip install unitypy lz4 zstandard texture2ddecoder pillow
+cargo install oozextract --features cli   # provides `unoodle` (or export UNOODLE=...)
+
+# A QtsVFSCache package dir (or one .db file); --filter narrows by mesh name
+python3 tools/hok_extract.py /path/to/QtsVFSCache/packages/3200057702 \
+  -o extracted/shaosiyuan --filter 57702
+
+# Preview with the core CLI (CPU backend)
+cargo run --release -p hok-cli -- render extracted/shaosiyuan -o preview.png
+```
+
+The extractor parses QtsVFS containers, decodes Zstd/LZ4/Oodle chunks, reads HOK
+stripped type-tree SerializedFiles via UnityPy + `hok_patch.py`, exports `HOK1`
+meshes, decodes ASTC textures to PNG, and auto-matches diffuse textures by name.
+Use `--all-textures` to dump every Texture2D, `--axis zup|yup|yup_posz` when a
+model is authored in a different axis convention.
+
 ## Showcase render
 
 ![ShaoSiYuan 57702 showcase (CPU reference renderer)](docs/renders/shaosiyuan_57702_cpu.png)

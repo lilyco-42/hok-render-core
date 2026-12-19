@@ -4,3 +4,5 @@ target/
 /dist/
 *.png
 !docs/**/*.png
+tools/
+extracted/

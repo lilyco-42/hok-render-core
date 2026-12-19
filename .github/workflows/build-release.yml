@@ -33,6 +33,10 @@ jobs:
         with:
           components: rustfmt
 
+      - name: Python tools syntax check
+        if: runner.os == 'Linux'
+        run: python3 -m py_compile tools/*.py
+
       - name: Format check
         run: cargo fmt --all -- --check
 
