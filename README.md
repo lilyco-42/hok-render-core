@@ -31,6 +31,12 @@ model_dir/
   textures/*.png
 ```
 
+## Showcase render
+
+![ShaoSiYuan 57702 showcase (CPU reference renderer)](docs/renders/shaosiyuan_57702_cpu.png)
+
+CPU reference backend rendering the extracted high-res showcase model (8 meshes / 41,036 triangles, 4 textures) of ShaoSiYuan 57702.
+
 ## Roadmap (mirrors yuzu-engine staging)
 
 - P0 (current): HOK1/manifest/PNG loader, CPU reference backend, CLI, multi-OS CI.
