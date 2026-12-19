@@ -1,0 +1,12 @@
+[package]
+name = "hok-core"
+description = "Platform-agnostic Honor of Kings rendering core types: assets, scene graph, camera, lights, renderer trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glam = "0.29"
+serde = { version = "1", features = ["derive"] }

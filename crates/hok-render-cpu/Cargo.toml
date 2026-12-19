@@ -1,0 +1,12 @@
+[package]
+name = "hok-render-cpu"
+description = "Reference software rasterizer backend for hok-core (GPU-free, used by CLI/tests)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hok-core = { path = "../hok-core" }
+glam = "0.29"
