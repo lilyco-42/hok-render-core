@@ -1,0 +1,13 @@
+[package]
+name = "hok-qts"
+description = "QtsVFS container parser and chunk decoder for Honor of Kings resource packages"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+zstd = "0.14"
+
+lz4_flex = "1.0"

@@ -1,3 +1,5 @@
+mod extract;
+
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -22,6 +24,26 @@ enum Cmd {
     /// Show model manifest summary and bounds.
     Info { model: PathBuf },
     /// Render the model to a PNG with the CPU reference backend.
+    /// Extract HOK1 meshes/textures from a QtsVFSCache package (pure Rust).
+    Extract {
+        /// QtsVFSCache package directory or one .db shard.
+        package: PathBuf,
+        /// Output model directory (manifest.json + meshes/ + textures/).
+        #[arg(short, long)]
+        output: PathBuf,
+        /// Only export meshes whose name contains this text.
+        #[arg(long, default_value = "")]
+        filter: String,
+        /// Export every Texture2D, not only mapped ones.
+        #[arg(long)]
+        all_textures: bool,
+        /// Axis convention: zup, yup or yup_posz.
+        #[arg(long, default_value = "zup")]
+        axis: String,
+        /// Manifest model name.
+        #[arg(long, default_value = "")]
+        name: String,
+    },
     Render {
         model: PathBuf,
         #[arg(short, long, default_value = "out.png")]
@@ -70,6 +92,23 @@ fn run(cli: Cli) -> Result<(), Box<dyn std::error::Error>> {
                 println!("bounds-center: {:.4},{:.4},{:.4}", c.x, c.y, c.z);
                 println!("bounds-size: {:.4},{:.4},{:.4}", s.x, s.y, s.z);
             }
+        }
+        Cmd::Extract {
+            package,
+            output,
+            filter,
+            all_textures,
+            axis,
+            name,
+        } => {
+            extract::run(extract::ExtractArgs {
+                package,
+                output,
+                filter,
+                all_textures,
+                axis,
+                name,
+            })?;
         }
         Cmd::Render {
             model,

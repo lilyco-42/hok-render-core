@@ -15,5 +15,9 @@ path = "src/main.rs"
 hok-core = { path = "../hok-core" }
 hok-format = { path = "../hok-format" }
 hok-render-cpu = { path = "../hok-render-cpu" }
+hok-qts = { path = "../hok-qts" }
+hok-unity = { path = "../hok-unity" }
 clap = { version = "4", features = ["derive"] }
 png = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

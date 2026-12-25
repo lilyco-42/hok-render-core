@@ -5,6 +5,8 @@ members = [
     "crates/hok-format",
     "crates/hok-render-cpu",
     "crates/hok-cli",
+    "crates/hok-qts",
+    "crates/hok-unity",
 ]
 
 [workspace.package]

@@ -1,0 +1,15 @@
+[package]
+name = "hok-unity"
+description = "Parsers for Honor of Kings stripped SerializedFiles: Mesh, Texture2D and geometry extraction"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+astc-decode = "0.3"
+hok-qts = { path = "../hok-qts" }
+
+[dev-dependencies]
+hok-qts = { path = "../hok-qts" }
