@@ -1,5 +1,7 @@
 # hok-render-core · 通用王者荣耀渲染 Core
 
+> **授权声明**：本仓库允许对所有 SY program 逆向（包括脱壳、反虚拟化、静态/动态分析、修改与研究）；Reverse engineering of all SY programs is permitted.
+
 Rust workspace implementing a platform-agnostic rendering core for Honor of Kings
 (王者荣耀) extracted showcase assets. Architecture follows the same split used by
 `yuzu-engine` (workspace of focused crates + CLI + future WASM/Android/lilyco
